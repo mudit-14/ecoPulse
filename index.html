@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPulse — Smarter, Cleaner, Greener Campus | Apeejay School, Pitampura</title>
+  <meta name="description" content="Project EcoPulse by Class IX-C, Apeejay School Pitampura (Mathelete 2K26): mathematical modelling of energy, water, waste, green campus design, mindfulness, and an OpenJarvis-style Botpress sustainability assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="EcoPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M14 3C8.5 5 5 10.2 5 15.8C5 20.9 9 25 14 25C19 25 23 20.9 23 15.8C23 10.2 19.5 5 14 3Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7.5 16.5H11L12.8 12.2L15.2 19.2L17 14.8H20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">EcoPulse</span>
+          <span class="brand-meta">IX-C · Pitampura</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#impact">Impact</a>
+        <a href="#energy">Energy</a>
+        <a href="#waste-water">Waste &amp; Water</a>
+        <a href="#campus">Campus Plan</a>
+        <a href="#mindfulness">Mindfulness</a>
+        <a href="#commitments">Formulas</a>
+        <a href="#team">Team</a>
+        <a href="jarvis.html">ECO - MIND</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-jarvis-pill" href="jarvis.html" aria-label="Open ECO - MIND AI page">
+          <span class="status-dot pulse" aria-hidden="true"></span>
+          <span>ECO - MIND</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Project EcoPulse overview">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-bg.jpeg" alt="" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badges reveal">
+            <span class="badge badge-glass">Mathelete 2K26</span>
+            <span class="badge badge-outline">December 22, 2026</span>
+            <span class="badge badge-outline">Presented by Class IX-C</span>
+          </div>
+
+          <h1 class="hero-title reveal">EcoPulse</h1>
+          <p class="hero-tagline reveal">Measure the Impact. Imagine the Change. Make It Happen.</p>
+          <p class="hero-desc reveal">
+            Transforming <strong>Apeejay School, Pitampura</strong> into a smarter, cleaner, and greener campus — grounded in mathematical modelling, real campus blueprints, and an <strong>OpenJarvis-style Botpress</strong> assistant.
+          </p>
+
+          <div class="hero-ctas reveal">
+            <a href="#energy" class="btn btn-primary">
+              Explore the Data
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="jarvis.html" class="btn btn-glass">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open ECO - MIND
+            </a>
+          </div>
+        </div>
+
+        <!-- Flagship Mathematical Observations -->
+        <div class="hero-stats reveal" id="impact">
+          <article class="stat-glass-card">
+            <div class="stat-label-row">
+              <span class="stat-icon stat-icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="stat-tag">Energy Model</span>
+            </div>
+            <div class="stat-number" data-count="3.057" data-decimals="3">3.057<span class="stat-unit">M kWh</span></div>
+            <p class="stat-caption">Projected electricity units saved through our mathematical decay model, targeting up to ~5.6M units across 5 years of campus-wide adoption.</p>
+          </article>
+
+          <article class="stat-glass-card">
+            <div class="stat-label-row">
+              <span class="stat-icon stat-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7C12 2.7 5.5 10.2 5.5 14.8C5.5 18.4 8.4 21.3 12 21.3C15.6 21.3 18.5 18.4 18.5 14.8C18.5 10.2 12 2.7 12 2.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="stat-tag">Water Plan</span>
+            </div>
+            <div class="stat-number" data-count="560000" data-format="comma">560,000<span class="stat-unit">L / yr</span></div>
+            <p class="stat-caption">Annual freshwater savings achievable by cutting consumption 20% per annum through quick leak fixes, aerators, and rainwater harvesting.</p>
+          </article>
+
+          <article class="stat-glass-card">
+            <div class="stat-label-row">
+              <span class="stat-icon stat-icon-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 19H4.8C3.8 19 3.2 17.9 3.7 17L7.5 10.5M17 19H19.2C20.2 19 20.8 17.9 20.3 17L16.5 10.5M10 4.5C10.8 3.2 13.2 3.2 14 4.5L16.5 8.8H7.5L10 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19L10.5 15.5M17 19L13.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="stat-tag">Waste Benchmark</span>
+            </div>
+            <div class="stat-number" data-count="7600" data-format="comma">7,600<span class="stat-unit">kg / yr</span></div>
+            <p class="stat-caption">Average annual plastic waste benchmark for an Indian school — reducible sharply through 3-bin segregation and campus composting.</p>
+          </article>
+        </div>
+
+        <!-- Chapter Index (from Slide 2 List of Contents) -->
+        <div class="chapter-strip reveal" aria-label="Presentation roadmap">
+          <a href="#team" class="chapter-item"><span class="chapter-num">01</span><span>Who We Are</span></a>
+          <a href="#energy" class="chapter-item"><span class="chapter-num">02</span><span>Getting to Know the Data</span></a>
+          <a href="#modelling" class="chapter-item"><span class="chapter-num">03</span><span>Modelling the Data</span></a>
+          <a href="#waste-water" class="chapter-item"><span class="chapter-num">04</span><span>Mathematical Findings</span></a>
+          <a href="#campus" class="chapter-item"><span class="chapter-num">05</span><span>Green Corner Layout</span></a>
+          <a href="#mindfulness" class="chapter-item"><span class="chapter-num">06</span><span>Commitments &amp; Mindfulness</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Energy Consumption & Mathematical Modelling Section -->
+    <section class="section section-light" id="energy">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">02 · Getting to Know the Data</span>
+          <h2 class="section-title">Energy Consumption Estimates</h2>
+          <p class="section-subtitle">
+            Classroom-level power audit for <strong>Apeejay School, Pitampura</strong> across a typical 6-hour school day. Room air-conditioners account for <strong>68.0%</strong> of total daily electrical load.
+          </p>
+        </div>
+
+        <div class="energy-grid">
+          <!-- Energy Table Card -->
+          <div class="card card-elevated reveal">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Daily Utility Load Breakdown</h3>
+                <p class="card-subtitle">Grades NUR–XII · 6-hour school day · Total 1,087.376 kWh/day</p>
+              </div>
+              <span class="pill pill-emerald">1,087.4 kWh/day</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Utility</th>
+                    <th class="num">Qty / Class</th>
+                    <th class="num">Wattage</th>
+                    <th class="num">kWh / hr</th>
+                    <th class="num">kWh / day</th>
+                    <th class="num">Campus Total*</th>
+                  </tr>
+                </thead>
+                <tbody id="energyTableBody">
+                  <!-- Populated by app.js -->
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5"><strong>Total Daily Estimated Load</strong></td>
+                    <td class="num"><strong>1,087.376 kWh</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="table-note">
+              *Source table reports campus totals across 14 grades (NUR–XII) at 4 sections per grade (56 rooms equivalent; e.g. 0.48 × 56 = 26.88 kWh). Plus 200 kWh/day miscellaneous campus load.
+            </p>
+          </div>
+
+          <!-- Energy Bar Chart Card -->
+          <div class="card card-elevated reveal">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Share of Daily Consumption</h3>
+                <p class="card-subtitle">Hover any bar to inspect exact kWh and load percentage</p>
+              </div>
+              <span class="pill pill-gold">RAC Peak: 68%</span>
+            </div>
+            <div class="chart-box" id="energyBarChart" aria-label="Energy consumption bar chart"></div>
+            <div class="energy-insight">
+              <strong>Key insight:</strong> Shifting just 2°C higher on RAC set-points and upgrading remaining non-BLDC fans yields the highest immediate reduction per unit cost.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mathematical Modelling Card (Slide 6) -->
+        <div class="modelling-panel reveal" id="modelling">
+          <div class="modelling-head">
+            <div>
+              <span class="eyebrow eyebrow-light">03 · Modelling the Data</span>
+              <h3 class="modelling-title">Exponential Decay vs. Annual Step Reduction</h3>
+              <p class="modelling-subtitle">
+                Compare our two mathematical models from <strong>3.057 Million units saved</strong>: compounding <strong>0.1% less everyday</strong> (smooth continuous curve) against <strong>20% less every year</strong> (step-down milestones).
+              </p>
+            </div>
+            <div class="model-toggle" role="group" aria-label="Model view">
+              <button class="model-btn active" data-model-view="both" type="button">Compare Both</button>
+              <button class="model-btn" data-model-view="daily" type="button">0.1% Daily</button>
+              <button class="model-btn" data-model-view="annual" type="button">20% Yearly</button>
+            </div>
+          </div>
+
+          <div class="modelling-body">
+            <div class="decay-chart-wrap" id="decayChart" aria-label="Energy reduction model chart"></div>
+
+            <div class="model-controls">
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="modelDailyRate">Daily reduction rate</label>
+                  <span class="mono-val" id="modelDailyRateVal">0.10%</span>
+                </div>
+                <input type="range" id="modelDailyRate" min="0.02" max="0.30" step="0.01" value="0.10" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="modelAnnualRate">Annual step cut</label>
+                  <span class="mono-val" id="modelAnnualRateVal">20%</span>
+                </div>
+                <input type="range" id="modelAnnualRate" min="5" max="35" step="1" value="20" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <label for="modelYears">Projection horizon</label>
+                  <span class="mono-val" id="modelYearsVal">8 yrs</span>
+                </div>
+                <input type="range" id="modelYears" min="3" max="12" step="1" value="8" />
+              </div>
+
+              <div class="model-readouts">
+                <div class="readout-box">
+                  <span class="readout-label">Daily curve @ End</span>
+                  <span class="readout-val text-coral" id="readoutDailyEnd">—</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">Annual step @ End</span>
+                  <span class="readout-val text-emerald" id="readoutAnnualEnd">—</span>
+                </div>
+                <div class="readout-box readout-wide">
+                  <span class="readout-label">Est. Campus Baseline Saved (220 school days/yr)</span>
+                  <span class="readout-val text-light" id="readoutSchoolSaved">—</span>
+                </div>
+              </div>
+              <p class="model-formula mono">
+                Daily: E(d) = E₀ × (1 − r)<sup>d</sup> &nbsp;|&nbsp; Yearly: E(y) = E₀ × (1 − R)<sup>y</sup>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waste Audit & Water 2-Phase Plan -->
+    <section class="section section-sage" id="waste-water">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">04 · Making Mathematical Findings</span>
+          <h2 class="section-title">Waste Composition &amp; Water Conservation</h2>
+          <p class="section-subtitle">
+            Pairing published Indian school waste benchmarks with a pragmatic two-phase campus water strategy built to save <strong>560,000 litres</strong> every year.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Waste Card (Slide 7) -->
+          <div class="card card-elevated reveal">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Waste Generated in an Indian School</h3>
+                <p class="card-subtitle">CSIR–NEERI &amp; Pondicherry University study (2019)</p>
+              </div>
+              <span class="pill pill-coral">7,600 kg plastic/yr</span>
+            </div>
+
+            <div class="waste-layout">
+              <div class="donut-wrap" id="wasteDonut" aria-label="Waste composition donut chart"></div>
+              <div class="waste-legend" id="wasteLegend"></div>
+            </div>
+
+            <div class="highlight-strip">
+              <div>
+                <span class="highlight-kicker">Diversion Opportunity</span>
+                <strong>80% of school waste</strong> (Organic 39% + Paper 33% + Plastic 8%) can be composted or recycled through 3-bin sorting.
+              </div>
+              <a class="source-link" href="https://www.researchgate.net/publication/339735765_ASSESSMENT_OF_SOLID_WASTE_GENERATION_AND_MANAGEMENT_IN_SELECTED_SCHOOL_CAMPUSES_IN_PUDUCHERRY_REGION_INDIA" target="_blank" rel="noopener noreferrer">
+                Source paper ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Water 2-Phase Card (Slide 8) -->
+          <div class="card card-elevated reveal">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Saving Water: Our 2-Phase Plan</h3>
+                <p class="card-subtitle">Target: 20% annual reduction across campus usage</p>
+              </div>
+              <span class="pill pill-cyan">560,000 L saved/yr</span>
+            </div>
+
+            <div class="phases-grid">
+              <div class="phase-card">
+                <div class="phase-badge phase-1">Phase 1</div>
+                <h4>Quick, Low-Cost Actions</h4>
+                <ul class="clean-list">
+                  <li>Fix leaks in taps, toilets, pipes and tanks quickly.</li>
+                  <li>Put <em>"Turn it off"</em> reminder signs near taps.</li>
+                  <li>Read the water meter weekly and compare use per school day.</li>
+                  <li>Water the garden in cooler hours with a can or nozzle.</li>
+                </ul>
+              </div>
+              <div class="phase-card">
+                <div class="phase-badge phase-2">Phase 2</div>
+                <h4>Infrastructure Upgrades</h4>
+                <ul class="clean-list">
+                  <li>Fit tap aerators and dual-flush toilets.</li>
+                  <li>Use drip irrigation for campus plants and beds.</li>
+                  <li>Harvest rainwater for gardening and non-drinking uses.</li>
+                  <li>Plan storage &amp; overflow for seasonal monsoon rain.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive Rainwater Harvesting Calculator -->
+            <div class="calc-box">
+              <div class="calc-head">
+                <span class="calc-title">Rainwater Harvesting Calculator</span>
+                <span class="mono calc-formula">Volume = Area × Rainfall × Runoff</span>
+              </div>
+              <div class="calc-inputs">
+                <label class="field">
+                  <span>Catchment Area (m²)</span>
+                  <input type="number" id="rwArea" value="1500" min="50" max="20000" step="50" />
+                </label>
+                <label class="field">
+                  <span>Rainfall (mm / yr)</span>
+                  <input type="number" id="rwRain" value="790" min="100" max="3000" step="10" />
+                </label>
+                <label class="field">
+                  <span>Runoff Factor</span>
+                  <select id="rwFactor">
+                    <option value="0.85" selected>Concrete Roof (0.85)</option>
+                    <option value="0.75">Metal / Solar Roof (0.75)</option>
+                    <option value="0.60">Paved Plaza (0.60)</option>
+                    <option value="0.25">Green Lawn (0.25)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="calc-output">
+                <span>Estimated Annual Harvest:</span>
+                <strong class="mono text-cyan" id="rwResult">1,007,250 L</strong>
+                <span class="calc-sub" id="rwGoalRatio">180% of our 560K L/yr target</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Master Plan & Green Corner (Slides 9, 10, 11) -->
+    <section class="section section-dark" id="campus">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-light">05 · Making Green Corner Layout</span>
+          <h2 class="section-title text-white">The Oxygen Oasis &amp; Campus Master Plan</h2>
+          <p class="section-subtitle text-muted-light">
+            Our south-west Green Corner integrates composting, herb beds, and 3-bin waste sorting — paired with an 8-zone eco-retrofitted master site plan for <strong>Apeejay School, Pitampura</strong>.
+          </p>
+        </div>
+
+        <!-- Oxygen Oasis Showcase Banner -->
+        <div class="oasis-card reveal">
+          <div class="oasis-media">
+            <img src="assets/campus/oxygen-oasis-clean.jpg" id="oasisImage" alt="Illustration of The Oxygen Oasis green corner featuring raised herb beds, compost bin, 3-bin waste sorting, and rooftop solar panels" loading="lazy" />
+          </div>
+          <div class="oasis-copy">
+            <span class="pill pill-emerald-dark">South-West Campus Corner</span>
+            <h3>The Oxygen Oasis</h3>
+            <p>
+              Designed as a living classroom in the south-west corner of campus: organic kitchen and garden waste converts into nutrient-rich compost for student-tended herb beds, beside clearly labelled 3-bin recycling stations.
+            </p>
+            <p>
+              Extending existing rooftop solar arrays across all academic wing blocks powers daily operations with clean energy while lowering heat gain in classrooms beneath.
+            </p>
+            <div class="oasis-specs">
+              <div><strong>~4.0 Acres</strong><span>Total Campus (16,062 m²)</span></div>
+              <div><strong>~3,950 m²</strong><span>Built-up Footprint</span></div>
+              <div><strong>~8,031 m²</strong><span>Open &amp; Play Area</span></div>
+              <div><strong>~290 × 78 m</strong><span>Site Dimensions</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Blueprint Comparator -->
+        <div class="blueprint-card reveal">
+          <div class="blueprint-toolbar">
+            <div>
+              <h3>Interactive Site Plan Comparator</h3>
+              <p>Drag the handle or switch modes to compare the current master blueprint with our 8-point eco-friendly plan.</p>
+            </div>
+            <div class="bp-mode-group" role="group" aria-label="Blueprint view mode">
+              <button class="bp-mode-btn" data-bp-mode="before" type="button">Base Blueprint</button>
+              <button class="bp-mode-btn active" data-bp-mode="compare" type="button">Compare Slider</button>
+              <button class="bp-mode-btn" data-bp-mode="after" type="button">Eco Plan (1–8)</button>
+            </div>
+          </div>
+
+          <div class="compare-stage" id="compareStage">
+            <img src="assets/campus/blueprint-eco-plan.png" alt="Eco-friendly campus plan annotated with zones 1 to 8 for Apeejay School Pitampura" class="compare-img compare-after" />
+            <div class="compare-before-wrap" id="compareBeforeWrap">
+              <img src="assets/campus/blueprint-base.png" alt="Apeejay School Pitampura base campus master site plan blueprint" class="compare-img compare-before" />
+            </div>
+            <div class="compare-handle" id="compareHandle" role="slider" aria-label="Blueprint comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <div class="handle-line"></div>
+              <div class="handle-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M9 7L4 12L9 17M15 7L20 12L15 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <span class="compare-label label-left">Base Blueprint</span>
+            <span class="compare-label label-right">Eco-Friendly Plan</span>
+          </div>
+
+          <!-- 8 Interactive Master Plan Zones -->
+          <div class="zones-grid" id="zonesGrid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4R Mindful Campus Model & Class Survey (Slides 13 & 14) -->
+    <section class="section section-light" id="mindfulness">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">06 · Campus Wellbeing Framework</span>
+          <h2 class="section-title">The 4R Mindful Campus Model</h2>
+          <p class="section-subtitle">
+            Sustainability extends beyond kWh and litres — pairing green infrastructure with daily spaces that help students pause, focus, and reconnect with nature.
+          </p>
+        </div>
+
+        <div class="four-r-grid reveal">
+          <article class="r-card r-read">
+            <div class="r-top"><span class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H10C11.1 4 12 4.9 12 6V20C12 19.2 11.3 18.5 10.5 18.5H5.5C4.7 18.5 4 17.8 4 17V5.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M20 5.5C20 4.7 19.3 4 18.5 4H14C12.9 4 12 4.9 12 6V20C12 19.2 12.7 18.5 13.5 18.5H18.5C19.3 18.5 20 17.8 20 17V5.5Z" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span><span class="r-num">01</span></div>
+            <h3>Read</h3>
+            <p>Create peaceful reading corners across shaded courtyards and library alcoves.</p>
+            <span class="r-foot">Quiet focus zones</span>
+          </article>
+
+          <article class="r-card r-reflect">
+            <div class="r-top"><span class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 8H13C14.7 8 16 6.7 16 5C16 3.9 15.1 3 14 3M3 12H17.5C19.4 12 21 13.6 21 15.5C21 17.4 19.4 19 17.5 19C16.2 19 15.1 18.2 14.5 17.2M3 16H10C11.1 16 12 16.9 12 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span><span class="r-num">02</span></div>
+            <h3>Reflect</h3>
+            <p>Introduce mindful breathing spaces and short guided reflection breaks between blocks.</p>
+            <span class="r-foot">Daily reset rituals</span>
+          </article>
+
+          <article class="r-card r-reconnect">
+            <div class="r-top"><span class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="13" cy="5" r="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 21L11.5 14L14.5 16L16 21M7 11.5L11.5 9.5L14 11.5L17.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="r-num">03</span></div>
+            <h3>Reconnect</h3>
+            <p>Encourage walking and active connection with nature along green perimeter belts.</p>
+            <span class="r-foot">Outdoor movement paths</span>
+          </article>
+
+          <article class="r-card r-restore">
+            <div class="r-top"><span class="r-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21V11M12 11C12 7.5 9.5 5 6 5C6 8.5 8.5 11 12 11ZM12 13C12 9.5 14.5 7 18 7C18 10.5 15.5 13 12 13Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span class="r-num">04</span></div>
+            <h3>Restore</h3>
+            <p>Promote student gardening, composting, and shared stewardship of green spaces.</p>
+            <span class="r-foot">Shared campus gardens</span>
+          </article>
+        </div>
+
+        <!-- Mindfulness Survey Card (Slide 14) -->
+        <div class="survey-card reveal">
+          <div class="survey-copy">
+            <span class="eyebrow">Class IX-C Survey</span>
+            <h3>Student Mindfulness Preferences</h3>
+            <p>
+              We surveyed our classmates to see which mindfulness activity helps them recharge best during a school day (<em>n</em> = 20 responses). <strong>Reading</strong> led decisively at 60%, informing our emphasis on quiet green reading corners in the 4R model.
+            </p>
+            <div class="survey-bars" id="surveyBars">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+          <div class="survey-chart-wrap" id="mindfulnessDonut" aria-label="Mindfulness survey pie chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sustainable Commitments & Interactive Formula Lab (Slide 15) -->
+    <section class="section section-sage" id="commitments">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">06 · Sustainable Commitments</span>
+          <h2 class="section-title">Pledges Backed by Simple Mathematics</h2>
+          <p class="section-subtitle">Every commitment pairs an everyday student action with a clear formula you can test live below.</p>
+        </div>
+
+        <div class="commitments-grid reveal">
+          <article class="commit-card">
+            <div class="commit-icon commit-energy" aria-hidden="true">⚡</div>
+            <h3>Energy Efficiency</h3>
+            <ul class="clean-list">
+              <li>Switch off unused appliances, lights, and smart boards.</li>
+              <li>Transition remaining fixtures to LEDs and BLDC fans.</li>
+            </ul>
+            <div class="formula-pill">Electricity Saved = (Old W − New W) × Hours ÷ 1,000</div>
+          </article>
+
+          <article class="commit-card">
+            <div class="commit-icon commit-waste" aria-hidden="true">♻️</div>
+            <h3>Waste Management</h3>
+            <ul class="clean-list">
+              <li>Segregate wet, dry, and residual waste at source.</li>
+              <li>Compost food and garden waste inside the Oxygen Oasis.</li>
+            </ul>
+            <div class="formula-pill">Diversion Rate = (Recycled ÷ Total Waste) × 100</div>
+          </article>
+
+          <article class="commit-card">
+            <div class="commit-icon commit-water" aria-hidden="true">💧</div>
+            <h3>Water Conservation</h3>
+            <ul class="clean-list">
+              <li>Fix leaking taps and eliminate unnecessary wastage.</li>
+              <li>Install tap aerators and practise rainwater harvesting.</li>
+            </ul>
+            <div class="formula-pill">Water Saved = Baseline Use − New Use</div>
+          </article>
+        </div>
+
+        <!-- Interactive Formula Lab -->
+        <div class="lab-card reveal">
+          <div class="lab-head">
+            <h3>Interactive Sustainability Formula Lab</h3>
+            <div class="lab-tabs" role="tablist" aria-label="Choose calculator">
+              <button class="lab-tab active" data-lab="energy" role="tab" aria-selected="true" type="button">Energy Saved</button>
+              <button class="lab-tab" data-lab="waste" role="tab" aria-selected="false" type="button">Diversion Rate</button>
+              <button class="lab-tab" data-lab="water" role="tab" aria-selected="false" type="button">Water Saved</button>
+            </div>
+          </div>
+
+          <div class="lab-panel active" id="lab-energy" role="tabpanel">
+            <div class="lab-inputs">
+              <label class="field"><span>Old Appliance (Watts)</span><input type="number" id="fOldW" value="75" min="1" /></label>
+              <label class="field"><span>New BLDC/LED (Watts)</span><input type="number" id="fNewW" value="28" min="0" /></label>
+              <label class="field"><span>Hours Used / Year (×56 rooms)</span><input type="number" id="fHours" value="1320" min="1" /></label>
+            </div>
+            <div class="lab-result">
+              <span class="lab-eq mono" id="fEnergyEq">(75 − 28) × 1,320 ÷ 1,000</span>
+              <strong id="fEnergyOut">62.04 kWh / unit · 3,474.2 kWh / 56 rooms</strong>
+            </div>
+          </div>
+
+          <div class="lab-panel" id="lab-waste" role="tabpanel">
+            <div class="lab-inputs">
+              <label class="field"><span>Recycled + Composted (kg)</span><input type="number" id="fRecycled" value="6080" min="0" /></label>
+              <label class="field"><span>Total Waste Generated (kg)</span><input type="number" id="fTotalWaste" value="7600" min="1" /></label>
+            </div>
+            <div class="lab-result">
+              <span class="lab-eq mono" id="fWasteEq">(6,080 ÷ 7,600) × 100</span>
+              <strong id="fWasteOut">80.0% Diversion Rate</strong>
+            </div>
+          </div>
+
+          <div class="lab-panel" id="lab-water" role="tabpanel">
+            <div class="lab-inputs">
+              <label class="field"><span>Baseline Annual Use (L)</span><input type="number" id="fBaseWater" value="2800000" min="1" /></label>
+              <label class="field"><span>New Annual Use (L)</span><input type="number" id="fNewWater" value="2240000" min="0" /></label>
+            </div>
+            <div class="lab-result">
+              <span class="lab-eq mono" id="fWaterEq">2,800,000 − 2,240,000</span>
+              <strong id="fWaterOut">560,000 L Saved (20.0% cut)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section (Slide 3) -->
+    <section class="section section-light" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 · Who We Are</span>
+          <h2 class="section-title">Meet Team EcoPulse — Class IX-C</h2>
+          <p class="section-subtitle">
+            Ten students of <strong>Apeejay School, Pitampura</strong> working together to transform our school into a smarter, cleaner, and greener campus.
+          </p>
+        </div>
+
+        <div class="team-grid reveal" id="teamGrid">
+          <!-- Populated by app.js with all 10 verified team portraits -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Statement (Slide 16) -->
+    <section class="closing-cta">
+      <div class="container closing-inner reveal">
+        <span class="badge badge-glass">Project EcoPulse · Mathelete 2K26</span>
+        <h2>Measure the Impact.<br />Imagine the Change.<br /><span>Make It Happen.</span></h2>
+        <p>We are Project EcoPulse — Class IX-C, Apeejay School, Pitampura.</p>
+        <div class="hero-ctas">
+          <a href="jarvis.html" class="btn btn-primary">Talk to ECO - MIND</a>
+          <a href="#top" class="btn btn-glass">Back to Top ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name footer-brand">EcoPulse</div>
+        <p class="footer-addr">Apeejay School, Pitampura · Plot No. 10, Road No. 42, Sainik Vihar, Pitampura, New Delhi – 110034</p>
+        <p class="footer-meta">Presented by Class IX-C · December 22, 2026 · Waste data cited from CSIR–NEERI &amp; Pondicherry University (Env. Eng. &amp; Mgmt. J., 2019).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#energy">Energy</a>
+        <a href="#waste-water">Waste &amp; Water</a>
+        <a href="#campus">Campus Plan</a>
+        <a href="#mindfulness">Mindfulness</a>
+        <a href="jarvis.html">ECO - MIND</a>
+        <a href="#team">Team</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Voice + Jarvis Launch Pill -->
+  <div class="fab-group">
+    <a class="jarvis-fab fab-mic" href="jarvis.html?voice=1" aria-label="Open ECO - MIND and speak immediately" title="Voice command (Hey Eco Mind)">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="6" height="9.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 9.5C4.5 12.5 7 15 10 15C13 15 15.5 12.5 15.5 9.5M10 15V17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </a>
+    <a class="jarvis-fab" href="jarvis.html" aria-label="Open ECO - MIND AI page">
+      <span class="status-dot pulse" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+      <span>ECO - MIND</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

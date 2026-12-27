@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO - MIND — Voice-Powered Campus AI</title>
+  <meta name="description" content="ECO - MIND: single-window voice-controlled Botpress v3.7 AI assistant with live audio entity visuals, Hey Eco Mind wake word, and TTS readback for Project EcoPulse." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="jarvis.css" />
+</head>
+<body class="ecomind-page">
+  <!-- Ambient Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Top Navigation Chrome (NO tabs — single unified window) -->
+  <header class="em-topbar">
+    <div class="em-topbar-left">
+      <a href="index.html" class="back-link" aria-label="Back to Project EcoPulse">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>EcoPulse</span>
+      </a>
+      <span class="top-sep" aria-hidden="true"></span>
+      <div class="em-brand">
+        <span class="status-dot pulse" id="topStatusDot" aria-hidden="true"></span>
+        <span class="em-brand-name">ECO - MIND</span>
+        <span class="em-status-pill" id="modeStatusText">Loading v3.7…</span>
+      </div>
+    </div>
+
+    <div class="em-topbar-right">
+      <button class="mic-top-btn" id="micBtn" type="button" aria-label="Talk to ECO - MIND (Alt+Space)" aria-pressed="false" title="Speak command (Alt+Space)">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="6" height="9.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 9.5C4.5 12.5 7 15 10 15C13 15 15.5 12.5 15.5 9.5M10 15V17.5M7.5 17.5H12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span id="micBtnLabel">Voice</span>
+      </button>
+      <button class="icon-btn" id="toggleRailBtn" type="button" title="Toggle telemetry rail" aria-label="Toggle telemetry rail">
+        <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3.5" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12.5 3.5V16.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="icon-btn" id="resetBtn" type="button" title="Restart conversation" aria-label="Restart conversation">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10A5.5 5.5 0 1010 4.5C7.9 4.5 6.1 5.6 5.2 7.3M4.5 4.5V7.5H7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Single-Window Workspace -->
+  <div class="em-layout" id="emLayout">
+    <!-- Left Rail: Voice, Wake Word, TTS & Quick Prompts -->
+    <aside class="em-sidebar" aria-label="ECO - MIND controls and quick commands">
+      <div class="rail-section">
+        <div class="rail-label">VOICE &amp; AUDIO</div>
+        <button class="rail-toggle" id="wakeToggleBtn" type="button" aria-pressed="false" title='Listen continuously for "Hey Eco Mind"'>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Wake: "Hey Eco Mind"</span>
+        </button>
+        <button class="rail-toggle active" id="ttsToggleBtn" type="button" aria-pressed="true" title="Speak ECO - MIND replies aloud">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M9.5 4.5L5.5 8H3V12H5.5L9.5 15.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 7.5C13.9 8.2 14.5 9 14.5 10C14.5 11 13.9 11.8 13 12.5M15.2 5.5C16.7 6.7 17.5 8.3 17.5 10C17.5 11.7 16.7 13.3 15.2 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span id="ttsLabel">Voice Reply: On</span>
+        </button>
+        <button class="rail-toggle" id="testEntityBtn" type="button" title="Preview talking entity visual">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
+          <span>Speak / Talk (Alt+Space)</span>
+        </button>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">STACK PRIMITIVES</div>
+        <div class="prim-list">
+          <div class="prim-row"><span>Assistant</span><strong>ECO - MIND</strong></div>
+          <div class="prim-row"><span>Engine</span><strong>Botpress v3.7</strong></div>
+          <div class="prim-row"><span>Voice</span><strong id="primVoice">Ready</strong></div>
+          <div class="prim-row"><span>TTS</span><strong id="primTts">On</strong></div>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">QUICK COMMANDS</div>
+        <div class="quick-list">
+          <button class="q-chip" data-prompt="Summarize our energy audit for Apeejay School Pitampura." type="button">Energy audit</button>
+          <button class="q-chip" data-prompt="How do we save 560,000 litres of water every year?" type="button">560K L water plan</button>
+          <button class="q-chip" data-prompt="Break down the CSIR-NEERI school waste percentages." type="button">Waste breakdown</button>
+          <button class="q-chip" data-prompt="List all 8 zones of the eco-friendly campus plan." type="button">Campus zones 1–8</button>
+          <button class="q-chip" data-prompt="Explain the 4R Mindful Campus Model and survey results." type="button">4R &amp; survey</button>
+          <button class="q-chip" data-prompt="Who are the members of Team EcoPulse?" type="button">Meet the team</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Single Unified Center Window hosting Botpress v3.7 + Voice Entity Overlay -->
+    <main class="em-stage" id="ecoMindStage" data-state="idle">
+      <div class="stage-loading" id="stageLoading">
+        <div class="mini-orb" aria-hidden="true"></div>
+        <p class="mono" id="stageLoadingText">Connecting ECO - MIND (Botpress v3.7)…</p>
+      </div>
+      <!-- Exact Embedded container ID configured in Botpress Studio -->
+      <div id="bp-embedded-webchat"></div>
+    </main>
+
+    <!-- Right Compact Telemetry & EventBus Rail -->
+    <aside class="em-telemetry" id="emTelemetry" aria-label="Telemetry and live EventBus">
+      <div class="rail-section">
+        <div class="rail-label">CAMPUS SNAPSHOT</div>
+        <div class="tele-grid">
+          <div class="tele-tile"><span>Energy</span><strong class="mono">1,087 kWh</strong></div>
+          <div class="tele-tile"><span>Water Goal</span><strong class="mono">560K L</strong></div>
+          <div class="tele-tile"><span>Divertible</span><strong class="mono">80%</strong></div>
+          <div class="tele-tile"><span>Messages</span><strong class="mono" id="teleTurns">0</strong></div>
+        </div>
+      </div>
+
+      <div class="rail-section rail-grow">
+        <div class="rail-label">
+          <span>EVENTBUS STREAM</span>
+          <span class="live-chip">LIVE</span>
+        </div>
+        <div class="event-log" id="eventLog" role="log" aria-live="off"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Luminous Center Entity Overlay (appears OVER the same ECO - MIND window when talking/thinking/speaking) -->
+  <div class="entity-overlay" id="entityOverlay" data-state="idle" aria-live="polite">
+    <div class="entity-wrap" id="entityWrap" role="button" tabindex="0" aria-label="Tap to stop or interrupt ECO - MIND">
+      <div class="entity-halo halo-outer" aria-hidden="true"></div>
+      <div class="entity-halo halo-mid" aria-hidden="true"></div>
+      <div class="entity-halo halo-ring" aria-hidden="true"></div>
+      <canvas id="ecoMindEntityCanvas" width="440" height="440" aria-hidden="true"></canvas>
+    </div>
+    <span class="entity-state-badge" id="entityStateBadge">LISTENING</span>
+    <p class="entity-caption" id="entityCaption">Speak your command…</p>
+    <button type="button" class="entity-dismiss-btn" id="entityDismissBtn">Tap to return to chat</button>
+  </div>
+
+  <!-- Hard-coded Botpress v3.7 Webchat (direct embedded init — no stale bpcontent cache, no bubble) -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+  <script src="jarvis.js" defer></script>
+</body>
+</html>
